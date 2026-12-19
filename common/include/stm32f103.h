@@ -1,0 +1,59 @@
+#ifndef STM32F103_H
+#define STM32F103_H
+
+#include <stdint.h>
+
+#define REG32(address) (*(volatile uint32_t *)(address))
+
+#define RCC_APB2ENR REG32(0x40021018u)
+#define RCC_APB2ENR_AFIO (1u << 0)
+#define RCC_APB2ENR_IOPA (1u << 2)
+#define RCC_APB2ENR_IOPB (1u << 3)
+#define RCC_APB2ENR_IOPE (1u << 6)
+
+#define GPIOA_CRL REG32(0x40010800u)
+#define GPIOA_CRH REG32(0x40010804u)
+#define GPIOA_IDR REG32(0x40010808u)
+
+#define GPIOB_CRL REG32(0x40010C00u)
+#define GPIOB_BSRR REG32(0x40010C10u)
+#define GPIOB_BRR REG32(0x40010C14u)
+
+#define GPIOE_CRL REG32(0x40011800u)
+#define GPIOE_IDR REG32(0x40011808u)
+#define GPIOE_ODR REG32(0x4001180Cu)
+#define GPIOE_BSRR REG32(0x40011810u)
+#define GPIOE_BRR REG32(0x40011814u)
+
+#define AFIO_EXTICR1 REG32(0x40010008u)
+#define AFIO_EXTICR2 REG32(0x4001000Cu)
+
+#define EXTI_IMR REG32(0x40010400u)
+#define EXTI_RTSR REG32(0x40010408u)
+#define EXTI_FTSR REG32(0x4001040Cu)
+#define EXTI_PR REG32(0x40010414u)
+
+#define NVIC_ISER0 REG32(0xE000E100u)
+
+#define SYST_CSR REG32(0xE000E010u)
+#define SYST_RVR REG32(0xE000E014u)
+#define SYST_CVR REG32(0xE000E018u)
+
+#define SYST_CSR_ENABLE (1u << 0)
+#define SYST_CSR_TICKINT (1u << 1)
+#define SYST_CSR_CLKSOURCE (1u << 2)
+#define SYST_CSR_COUNTFLAG (1u << 16)
+
+#define GPIO_PIN_3 (1u << 3)
+#define GPIO_PIN_4 (1u << 4)
+#define GPIO_PIN_5 (1u << 5)
+
+#define LED0_PIN GPIO_PIN_5
+#define LED1_PIN GPIO_PIN_5
+#define KEY0_PIN GPIO_PIN_4
+#define KEY1_PIN GPIO_PIN_3
+
+#define EXTI_LINE3 (1u << 3)
+#define EXTI_LINE4 (1u << 4)
+
+#endif
